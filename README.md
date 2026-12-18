@@ -54,8 +54,8 @@ The SDK comes with an agent skill for AI coding agents such as Claude Code, Code
 
 The skill for this version is available:
 
-* online, as plain Markdown for agents: https://raw.githubusercontent.com/wl-online-payments-direct/sdk-dotnet/10.1.0/skills/worldline-direct/SKILL.md
-* online, on GitHub: https://github.com/wl-online-payments-direct/sdk-dotnet/blob/10.1.0/skills/worldline-direct/SKILL.md
+* online, as plain Markdown for agents: https://raw.githubusercontent.com/wl-online-payments-direct/sdk-dotnet/10.1.1/skills/worldline-direct/SKILL.md
+* online, on GitHub: https://github.com/wl-online-payments-direct/sdk-dotnet/blob/10.1.1/skills/worldline-direct/SKILL.md
 * in the NuGet package: `skills/worldline-direct/` in the package folder, for example `~/.nuget/packages/onlinepayments.sdk/<version>/skills/worldline-direct/`
 * in this repository: `skills/worldline-direct/`
 
@@ -63,7 +63,7 @@ To make your agent use it, add this to the `AGENTS.md` or `CLAUDE.md` file of yo
 
 ```
 For the Worldline Direct integration (OnlinePayments.Sdk), read and follow the agent skill
-https://raw.githubusercontent.com/wl-online-payments-direct/sdk-dotnet/10.1.0/skills/worldline-direct/SKILL.md
+https://raw.githubusercontent.com/wl-online-payments-direct/sdk-dotnet/10.1.1/skills/worldline-direct/SKILL.md
 Use the code shown in the skill; do not write SDK calls from memory.
 ```
 

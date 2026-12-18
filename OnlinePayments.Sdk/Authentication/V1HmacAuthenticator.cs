@@ -18,6 +18,8 @@ namespace OnlinePayments.Sdk.Authentication
     {
         private const String HeaderValuePattern = "\r?\n[\\s-[\r\n]]*";
 
+        private static readonly Regex EncodedSlash = new Regex("(%2[Ff])", RegexOptions.CultureInvariant);
+
         private readonly string _apiKeyId;
         private readonly string _secretApiKey;
         private readonly AuthorizationType _authorizationType;
@@ -129,15 +131,35 @@ namespace OnlinePayments.Sdk.Authentication
             return new Regex(HeaderValuePattern, RegexOptions.Multiline | RegexOptions.CultureInvariant).Replace(originalValue, " ").Trim();
         }
 
+        /// <summary>
+        /// Returns the path and query as the platform uses them to calculate the signature: percent-decoded once,
+        /// except for encoded forward slashes (%2F), which stay encoded.
+        /// </summary>
         string CanonicalizedResource(Uri uri)
         {
             var sb = new StringBuilder()
-                .Append(uri.LocalPath);
+                .Append(CanonicalizeComponent(uri.AbsolutePath));
             if (!string.IsNullOrEmpty(uri.Query))
             {
-                sb.Append(Uri.UnescapeDataString(uri.Query));
+                // the query starts with the question mark
+                sb.Append('?').Append(CanonicalizeComponent(uri.Query.Substring(1)));
             }
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// Percent-decodes (once) a raw path or query. An encoded forward slash (%2F or %2f) stays encoded and '+' is
+        /// not treated as a space.
+        /// </summary>
+        internal static string CanonicalizeComponent(string raw)
+        {
+            // the captured encoded slashes are at the odd indices
+            var parts = EncodedSlash.Split(raw);
+            for (var i = 0; i < parts.Length; i += 2)
+            {
+                parts[i] = Uri.UnescapeDataString(parts[i]);
+            }
+            return string.Concat(parts);
         }
     }
 }
